@@ -14,26 +14,27 @@
 1. Create a VM instance in Google Cloud (or AWS)
 2. SSH to vm instance
 3. First time setup, run commands mentioned below
-      sudo apt-get update
-      sudo apt-get install git-core
+      * sudo apt-get update
+      * sudo apt-get install git-core
 4. Create a new user (ex: gituser)
-      sudo su -c 'adduser **gituser**'
+      * sudo su -c 'adduser **gituser**'
 5. Switch to new user account (gituser)
-      sudo su - gituser
+      * sudo su - gituser
 6. Create .ssh directory, grant permissions & create an empty file named ‘authorized_keys’
-      mkdir .ssh
-      chmod 700 .ssh
-      touch .ssh/authorized_keys
-      chmod 600 .ssh/authorized_keys
+      * mkdir .ssh
+      * chmod 700 .ssh
+      * touch .ssh/authorized_keys
+      * chmod 600 .ssh/authorized_keys
 7. Restrict access to server and grant access permission only to Git Repository
-      grep git-shell /etc/shells || su -c \ "echo `which git-shell` >> /etc/shells" # su -c 'usermod -s git-shell gituser'
-      sudo chsh gituser -s $(which git-shell)
+      * grep git-shell /etc/shells || su -c \ "echo `which git-shell` >> /etc/shells"
+      * su -c 'usermod -s git-shell gituser'
+      * sudo chsh gituser -s $(which git-shell)
 8. Create a bare repository as root (ex: under /opt); replace <repo-name> with actual name you chose:
-      git init --bare /opt/<repo-name>.git 
-      chown -R gituser:gituser /opt/<repo-name>.git
-      chmod -R 770 /opt/<repo-name>.git
+      * git init --bare /opt/<repo-name>.git 
+      * chown -R gituser:gituser /opt/<repo-name>.git
+      * chmod -R 770 /opt/<repo-name>.git
 9. Add public key generated in the client system
-      Copy the contents of 'id_rsa.pub' file in a client system
-      Append it to **/home/gituser/.ssh/authorized_keys** files in the server
+      * Copy the contents of 'id_rsa.pub' file in a client system
+      * Append it to **/home/gituser/.ssh/authorized_keys** files in the server
       
 
