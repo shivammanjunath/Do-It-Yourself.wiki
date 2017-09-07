@@ -25,16 +25,17 @@
       * chmod 700 .ssh
       * touch .ssh/authorized_keys
       * chmod 600 .ssh/authorized_keys
+      * Switch back to previous user account (type 'exit') having sudo access
 7. Restrict access to server and grant access permission only to Git Repository
-      * grep git-shell /etc/shells || su -c \ "echo `which git-shell` >> /etc/shells"
-      * su -c 'usermod -s git-shell gituser'
+      * sudo su -c \ "echo `which git-shell` >> /etc/shells"
+      * sudo su -c 'usermod -s git-shell gituser'
       * sudo chsh gituser -s $(which git-shell)
 8. Create a bare repository as root (ex: under /opt); replace <repo-name> with actual name you chose:
-      * git init --bare /opt/<repo-name>.git 
-      * chown -R gituser:gituser /opt/<repo-name>.git
-      * chmod -R 770 /opt/<repo-name>.git
+      * sudo git init --bare /opt/<repo-name>.git 
+      * sudo chown -R gituser:gituser /opt/<repo-name>.git
+      * sudo chmod -R 770 /opt/<repo-name>.git
 9. Add public key generated in the client system
       * Copy the contents of 'id_rsa.pub' file in a client system
-      * Append it to **/home/gituser/.ssh/authorized_keys** files in the server
+      * Append it to <b>/home/gituser/.ssh/authorized_keys</b> files in the server
       
 
